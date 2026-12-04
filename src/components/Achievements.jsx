@@ -481,20 +481,17 @@ const Achievements = () => {
       </motion.div>
 
       <motion.h3 className={styles.sectionHeader} variants={itemVariants}>🏆 Hackathon Wins & Roles</motion.h3>
-      <motion.div className={styles.winsGrid} variants={itemVariants}>
+      <motion.div className={styles.grid} variants={itemVariants}>
         {hackathonWins.map((win) => (
           <HackathonWinCard key={win.id} win={win} onOpenLightbox={openLightbox} />
         ))}
-      </motion.div>
-
-      <motion.div className={styles.rolesGrid} variants={itemVariants}>
-        <div className={styles.achCard}>
+        <div className={`${styles.achCard} ${styles.roleCard}`}>
           <h3>Hackathon Ambassador @ HackHazards 2026</h3>
           <p className={styles.org}>NAMESPACE · Present</p>
           <p>Selected as ambassador for one of the largest innovation‑focused hackathons. Responsible for community outreach, networking, and increasing participation.</p>
           <span className={styles.tag}>Ambassador</span>
         </div>
-        <div className={styles.achCard}>
+        <div className={`${styles.achCard} ${styles.roleCard}`}>
           <h3>GSSoC 2026 — Contributor (AI Agents / Open Source)</h3>
           <p className={styles.org}>GirlScript Summer of Code</p>
           <p>Selected as Contributor/Mentee. Participating in AI Agents and Open Source tracks.</p>
