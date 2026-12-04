@@ -49,9 +49,10 @@
 }
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
   gap: 1.8rem;
   margin-bottom: 2rem;
+  align-items: stretch;
 }
 .achCard {
   background: rgba(10,8,32,0.7);
@@ -137,4 +138,253 @@
   font-size: 0.7rem;
   font-family: 'Orbitron', monospace;
   color: #a0b0d0;
+}
+
+/* 3D Winning Hackathon Cards */
+.winTiltWrap {
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.winCard {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  background: rgba(10, 8, 32, 0.88);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid rgba(0, 240, 255, 0.35);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55), 0 0 22px rgba(0, 240, 255, 0.12);
+  transform-style: preserve-3d;
+  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.winCard:hover {
+  transform: translateY(-6px);
+  border-color: #00f0ff;
+  box-shadow:
+    0 20px 45px rgba(0, 0, 0, 0.7),
+    0 0 28px rgba(0, 240, 255, 0.28),
+    0 0 18px rgba(176, 38, 255, 0.22);
+}
+
+.winMediaStage {
+  position: relative;
+  width: 100%;
+  height: 230px;
+  overflow: hidden;
+  background: radial-gradient(circle at center, rgba(0, 240, 255, 0.12), rgba(5, 8, 22, 0.95));
+  border-bottom: 1px solid rgba(0, 240, 255, 0.22);
+  perspective: 900px;
+  transform-style: preserve-3d;
+}
+
+.winImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform-origin: center center;
+  transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.winCard:hover .winImage {
+  transform: scale(1.05);
+}
+
+.winRankBadge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.95), rgba(255, 145, 0, 0.95));
+  color: #050816;
+  font-family: 'Orbitron', monospace;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  box-shadow: 0 4px 15px rgba(255, 215, 0, 0.45);
+  z-index: 5;
+  transform: translateZ(30px);
+  transition: transform 0.3s ease;
+}
+
+.winCard:hover .winRankBadge {
+  transform: translateZ(45px) scale(1.05);
+}
+
+.carouselBtn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 240, 255, 0.5);
+  background: rgba(5, 8, 22, 0.78);
+  color: #00f0ff;
+  font-size: 1.35rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 20;
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.carouselBtn:hover {
+  background: rgba(0, 240, 255, 0.28);
+  color: #fff;
+  box-shadow: 0 0 12px rgba(0, 240, 255, 0.6);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.carouselPrev {
+  left: 10px;
+}
+
+.carouselNext {
+  right: 10px;
+}
+
+.carouselControls {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0.55rem 0.85rem;
+  background: linear-gradient(180deg, transparent, rgba(5, 8, 22, 0.92));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 20;
+}
+
+.carouselDots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.carouselDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.2s ease, background 0.2s ease, width 0.2s ease;
+}
+
+.carouselDotActive {
+  width: 20px;
+  border-radius: 999px;
+  background: #00f0ff;
+  box-shadow: 0 0 8px #00f0ff;
+}
+
+.photoCounter {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  color: #ccd6f6;
+  background: rgba(5, 8, 22, 0.75);
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 240, 255, 0.3);
+}
+
+.winBody {
+  padding: 1.35rem 1.5rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  transform-style: preserve-3d;
+}
+
+.winBody h3 {
+  font-size: 1.15rem;
+  color: #fff;
+  margin-bottom: 0.25rem;
+}
+
+.winDesc {
+  color: #ccd6f6;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  margin: 0.6rem 0 0.85rem;
+}
+
+.winHighlights {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.winHighlights li {
+  font-size: 0.82rem;
+  color: #a8b8d8;
+  padding-left: 0.75rem;
+  border-left: 2px solid #b026ff;
+}
+
+.winTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+
+.winTags .tag {
+  margin-top: 0;
+}
+
+.winLinks {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  position: relative;
+  z-index: 25;
+}
+
+.winLinkBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-family: 'JetBrains Mono', monospace;
+  text-decoration: none;
+  color: #00f0ff;
+  background: rgba(0, 240, 255, 0.12);
+  border: 1px solid rgba(0, 240, 255, 0.45);
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+  z-index: 30;
+}
+
+.winLinkBtn:hover {
+  background: rgba(0, 240, 255, 0.26);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 0 16px rgba(0, 240, 255, 0.45);
+}
+
+@media (max-width: 600px) {
+  .winMediaStage {
+    height: 200px;
+  }
+  .winBody {
+    padding: 1.15rem;
+  }
 }

@@ -1,7 +1,174 @@
-import React, { useEffect, useRef } from 'react';
-import { motion } from 'framer-motion';
+import React, { useEffect, useRef, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Tilt } from 'react-tilt';
 import * as THREE from 'three';
 import styles from './Achievements.module.css';
+
+const hackathonWins = [
+  {
+    id: 'ideaverse-2025',
+    title: 'IDEAVERSE’25 — Runner-Up',
+    badge: '🏆 Runner-Up',
+    org: 'Bit Brain Club × WhiteHat Community · ABESIT · May 24, 2025',
+    description:
+      'Team Visionaries secured Runner-Up at the IdeaVerse 2025 Innovation Marathon in ABESIT Auditorium, advancing from hundreds of entries through Top 30 online screening, Top 10 semi-finals, and the Grand Finale jury pitch.',
+    highlights: [
+      'Trophy & Certificate of Achievement',
+      'Direct Entry into Aarambh (IIC, ABESIT & InDiLearn)',
+      'Team Visionaries · 3-Round Innovation Sprint'
+    ],
+    tags: ['Runner-Up', 'Team Visionaries', 'Aarambh Entry'],
+    images: [
+      '/assets/hackathons/ideaverse-2025/photo-2.jpg',
+      '/assets/hackathons/ideaverse-2025/photo-4.jpg',
+      '/assets/hackathons/ideaverse-2025/photo-3.jpg',
+      '/assets/hackathons/ideaverse-2025/photo-6.jpg',
+      '/assets/hackathons/ideaverse-2025/photo-5.jpg',
+      '/assets/hackathons/ideaverse-2025/photo-1.jpg'
+    ],
+    links: [
+      {
+        label: '🔗 LinkedIn Post',
+        url: 'https://www.linkedin.com/posts/satyam-tyagi1s_ideaverse2025-runnerup-innovationmarathon-activity-7332686541619609600-5cWm'
+      }
+    ]
+  }
+];
+
+const HackathonWinCard = ({ win }) => {
+  const [imgIndex, setImgIndex] = useState(0);
+  const [direction, setDirection] = useState(1);
+
+  const handlePrev = (e) => {
+    e.stopPropagation();
+    setDirection(-1);
+    setImgIndex((prev) => (prev === 0 ? win.images.length - 1 : prev - 1));
+  };
+
+  const handleNext = (e) => {
+    e.stopPropagation();
+    setDirection(1);
+    setImgIndex((prev) => (prev === win.images.length - 1 ? 0 : prev + 1));
+  };
+
+  const handleDot = (e, idx) => {
+    e.stopPropagation();
+    setDirection(idx >= imgIndex ? 1 : -1);
+    setImgIndex(idx);
+  };
+
+  const stopTiltEvent = (e) => e.stopPropagation();
+
+  return (
+    <Tilt
+      options={{ max: 14, scale: 1.02, speed: 450, perspective: 1100 }}
+      className={styles.winTiltWrap}
+    >
+      <div className={`${styles.achCard} ${styles.winCard}`}>
+        <div className={styles.winMediaStage}>
+          <AnimatePresence mode="wait" custom={direction}>
+            <motion.img
+              key={win.images[imgIndex]}
+              src={win.images[imgIndex]}
+              alt={`${win.title} — photo ${imgIndex + 1}`}
+              className={styles.winImage}
+              custom={direction}
+              initial={{ opacity: 0, rotateY: direction > 0 ? 32 : -32, scale: 0.92 }}
+              animate={{ opacity: 1, rotateY: 0, scale: 1 }}
+              exit={{ opacity: 0, rotateY: direction > 0 ? -32 : 32, scale: 0.92 }}
+              transition={{ duration: 0.35, ease: 'easeOut' }}
+            />
+          </AnimatePresence>
+
+          <span className={styles.winRankBadge}>{win.badge}</span>
+
+          {win.images.length > 1 && (
+            <>
+              <button
+                type="button"
+                aria-label="Previous photo"
+                className={`${styles.carouselBtn} ${styles.carouselPrev}`}
+                onPointerDown={stopTiltEvent}
+                onTouchStart={stopTiltEvent}
+                onClick={handlePrev}
+              >
+                ‹
+              </button>
+              <button
+                type="button"
+                aria-label="Next photo"
+                className={`${styles.carouselBtn} ${styles.carouselNext}`}
+                onPointerDown={stopTiltEvent}
+                onTouchStart={stopTiltEvent}
+                onClick={handleNext}
+              >
+                ›
+              </button>
+              <div
+                className={styles.carouselControls}
+                onPointerDown={stopTiltEvent}
+                onTouchStart={stopTiltEvent}
+                onClick={stopTiltEvent}
+              >
+                <div className={styles.carouselDots}>
+                  {win.images.map((_, idx) => (
+                    <button
+                      key={idx}
+                      type="button"
+                      aria-label={`View photo ${idx + 1}`}
+                      className={`${styles.carouselDot} ${idx === imgIndex ? styles.carouselDotActive : ''}`}
+                      onClick={(e) => handleDot(e, idx)}
+                    />
+                  ))}
+                </div>
+                <span className={styles.photoCounter}>
+                  {imgIndex + 1} / {win.images.length}
+                </span>
+              </div>
+            </>
+          )}
+        </div>
+
+        <div className={styles.winBody}>
+          <h3>{win.title}</h3>
+          <p className={styles.org}>{win.org}</p>
+          <p className={styles.winDesc}>{win.description}</p>
+
+          <ul className={styles.winHighlights}>
+            {win.highlights.map((item, idx) => (
+              <li key={idx}>{item}</li>
+            ))}
+          </ul>
+
+          <div className={styles.winTags}>
+            {win.tags.map((t, idx) => (
+              <span key={idx} className={styles.tag}>{t}</span>
+            ))}
+          </div>
+
+          <div
+            className={styles.winLinks}
+            onPointerDown={stopTiltEvent}
+            onTouchStart={stopTiltEvent}
+            onClick={stopTiltEvent}
+          >
+            {win.links.map((link, idx) => (
+              <a
+                key={idx}
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={styles.winLinkBtn}
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </Tilt>
+  );
+};
 
 const Achievements = () => {
   const containerRef = useRef(null);
@@ -59,7 +226,15 @@ const Achievements = () => {
 
   const itemVariants = {
     hidden: { opacity: 0, y: 100, scale: 0.8, rotateZ: -10, filter: "blur(15px)" },
-    show: { opacity: 1, y: 0, scale: 1, rotateZ: 0, filter: "blur(0px)", transition: { type: "spring", stiffness: 90, damping: 14, mass: 1 } }
+    show: {
+      opacity: 1,
+      y: 0,
+      scale: 1,
+      rotateZ: 0,
+      filter: "blur(0px)",
+      transition: { type: "spring", stiffness: 90, damping: 14, mass: 1 },
+      transitionEnd: { filter: "", transform: "none" }
+    }
   };
 
   return (
@@ -69,7 +244,6 @@ const Achievements = () => {
       initial="hidden"
       animate="show"
       exit="exit"
-      style={{ perspective: 1000 }}
     >
       <div style={{ position: 'relative' }}>
         <motion.h2 variants={itemVariants}>Trophies, badges & receipts.</motion.h2>
@@ -86,16 +260,13 @@ const Achievements = () => {
 
       <motion.h3 className={styles.sectionHeader} variants={itemVariants}>🏆 Hackathon Wins & Roles</motion.h3>
       <motion.div className={styles.grid} variants={itemVariants}>
+        {hackathonWins.map((win) => (
+          <HackathonWinCard key={win.id} win={win} />
+        ))}
         <div className={styles.achCard}>
           <h3>HackIndia AI & DeepTech — RunnerUp</h3>
           <p className={styles.org}>HackIndia · 2025</p>
           <p>Deep tech hackathon focusing on AI & Modern Web. Built and pitched a full‑stack AI product, beating dozens of teams.</p>
-          <span className={styles.tag}>RunnerUp</span>
-        </div>
-        <div className={styles.achCard}>
-          <h3>IDEAVERSE’25 — RunnerUp</h3>
-          <p className={styles.org}>Ideaverse · 2025</p>
-          <p>Top‑ranked for innovation, execution and product polish. Shipped a working prototype with deployed demo.</p>
           <span className={styles.tag}>RunnerUp</span>
         </div>
         <div className={styles.achCard}>
