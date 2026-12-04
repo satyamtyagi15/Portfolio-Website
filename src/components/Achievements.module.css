@@ -58,6 +58,34 @@
 .roleCard {
   align-self: start;
 }
+
+@media (min-width: 740px) and (max-width: 1149px) {
+  .oracleSlot {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1150px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ideaverseSlot {
+    grid-column: 1;
+    grid-row: 2 / span 2;
+  }
+  .ambassadorSlot {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .gssocSlot {
+    grid-column: 3;
+    grid-row: 2;
+  }
+  .oracleSlot {
+    grid-column: 2 / span 2;
+    grid-row: 3;
+  }
+}
 .achCard {
   background: rgba(10,8,32,0.7);
   backdrop-filter: blur(10px);
@@ -413,6 +441,35 @@
   }
   .winBody {
     padding: 1.15rem;
+  }
+}
+
+.winCardHorizontal {
+  flex-direction: row;
+  align-items: stretch;
+}
+
+.winMediaStageHorizontal {
+  width: 44%;
+  min-width: 240px;
+  height: auto;
+  min-height: 250px;
+  border-bottom: none;
+  border-right: 1px solid rgba(0, 240, 255, 0.22);
+  flex-shrink: 0;
+}
+
+@media (max-width: 900px) {
+  .winCardHorizontal {
+    flex-direction: column;
+  }
+  .winMediaStageHorizontal {
+    width: 100%;
+    min-width: 0;
+    height: 220px;
+    min-height: 0;
+    border-right: none;
+    border-bottom: 1px solid rgba(0, 240, 255, 0.22);
   }
 }
 

@@ -114,7 +114,36 @@ const hackathonWins = [
   }
 ];
 
-const HackathonWinCard = ({ win, onOpenLightbox }) => {
+const oracleAchievement = {
+  id: 'oracle-agentic-ai',
+  title: 'Oracle Certified Foundations Associate — Agentic AI',
+  badge: '🎓 Oracle Certified',
+  org: 'Oracle University · Aug 07, 2026 (Valid until Aug 2028)',
+  description:
+    'Earned the Oracle Agentic AI Certified Foundations Associate credential through a hands-on program building AI agents from scratch with LangChain, OpenAI Agents SDK, Model Context Protocol (MCP) servers, and OCI Enterprise AI Agents.',
+  highlights: [
+    'LangChain, OpenAI Agents SDK & Real MCP Servers',
+    'OCI Enterprise AI Agents & Oracle AI Database',
+    'Official Certificate & Digital Recognition Badge'
+  ],
+  tags: ['Oracle Certified', 'Agentic AI', 'MCP & LangChain'],
+  images: [
+    '/assets/achievements/oracle-agentic-ai/photo-1.jpg',
+    '/assets/achievements/oracle-agentic-ai/photo-2.jpg'
+  ],
+  links: [
+    {
+      label: '🔗 LinkedIn Post',
+      url: 'https://www.linkedin.com/posts/satyam-tyagi1s_oracle-agenticai-certification-activity-7491461026568327168-nWrJ'
+    },
+    {
+      label: '✅ Verify Credential',
+      url: 'https://lnkd.in/gKTP5zNC'
+    }
+  ]
+};
+
+const HackathonWinCard = ({ win, onOpenLightbox, horizontal = false, extraClass = '' }) => {
   const [imgIndex, setImgIndex] = useState(0);
   const [direction, setDirection] = useState(1);
 
@@ -146,11 +175,11 @@ const HackathonWinCard = ({ win, onOpenLightbox }) => {
   return (
     <Tilt
       options={{ max: 14, scale: 1.02, speed: 450, perspective: 1100 }}
-      className={styles.winTiltWrap}
+      className={`${styles.winTiltWrap} ${extraClass}`}
     >
-      <div className={`${styles.achCard} ${styles.winCard}`}>
+      <div className={`${styles.achCard} ${styles.winCard} ${horizontal ? styles.winCardHorizontal : ''}`}>
         <div
-          className={styles.winMediaStage}
+          className={`${styles.winMediaStage} ${horizontal ? styles.winMediaStageHorizontal : ''}`}
           onPointerDown={stopTiltEvent}
           onTouchStart={stopTiltEvent}
           onClick={handleOpenImage}
@@ -483,20 +512,31 @@ const Achievements = () => {
       <motion.h3 className={styles.sectionHeader} variants={itemVariants}>🏆 Hackathon Wins & Roles</motion.h3>
       <motion.div className={styles.grid} variants={itemVariants}>
         {hackathonWins.map((win) => (
-          <HackathonWinCard key={win.id} win={win} onOpenLightbox={openLightbox} />
+          <HackathonWinCard
+            key={win.id}
+            win={win}
+            onOpenLightbox={openLightbox}
+            extraClass={win.id === 'ideaverse-2025' ? styles.ideaverseSlot : ''}
+          />
         ))}
-        <div className={`${styles.achCard} ${styles.roleCard}`}>
+        <div className={`${styles.achCard} ${styles.roleCard} ${styles.ambassadorSlot}`}>
           <h3>Hackathon Ambassador @ HackHazards 2026</h3>
           <p className={styles.org}>NAMESPACE · Present</p>
           <p>Selected as ambassador for one of the largest innovation‑focused hackathons. Responsible for community outreach, networking, and increasing participation.</p>
           <span className={styles.tag}>Ambassador</span>
         </div>
-        <div className={`${styles.achCard} ${styles.roleCard}`}>
+        <div className={`${styles.achCard} ${styles.roleCard} ${styles.gssocSlot}`}>
           <h3>GSSoC 2026 — Contributor (AI Agents / Open Source)</h3>
           <p className={styles.org}>GirlScript Summer of Code</p>
           <p>Selected as Contributor/Mentee. Participating in AI Agents and Open Source tracks.</p>
           <span className={styles.tag}>Open Source</span>
         </div>
+        <HackathonWinCard
+          win={oracleAchievement}
+          onOpenLightbox={openLightbox}
+          horizontal
+          extraClass={styles.oracleSlot}
+        />
       </motion.div>
 
       <motion.h3 className={styles.sectionHeader} variants={itemVariants}>📜 Certifications & Licenses</motion.h3>
