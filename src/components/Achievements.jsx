@@ -114,6 +114,91 @@ const hackathonWins = [
   }
 ];
 
+const certificationsList = [
+  {
+    title: 'Web Development Entrance Test – Infyntrek Systèmes',
+    url: 'https://drive.google.com/file/d/1NwjDTtBNGBGw5h_9Livtky6jxNjeayoN/view?usp=drivesdk&usp=embed_facebook'
+  },
+  {
+    title: 'Prompt Engineering for Everyone – Cognitive Class',
+    url: 'https://www.linkedin.com/in/satyam-tyagi1s/overlay/Certifications/1352490190/treasury/?profileId=ACoAAFU3ldgBLw5s_t_vxl5yyKh4wdL2NT-0Q9U'
+  },
+  {
+    title: 'JavaScript (HTML, CSS, JS) – ABESIT',
+    url: 'https://www.linkedin.com/in/satyam-tyagi1s/overlay/Certifications/1022924158/treasury/?profileId=ACoAAFU3ldgBLw5s_t_vxl5yyKh4wdL2NT-0Q9U'
+  },
+  {
+    title: 'Microsoft Certified: Azure Fundamentals – Simplilearn',
+    url: 'https://www.linkedin.com/in/satyam-tyagi1s/overlay/Certifications/847055781/treasury/?profileId=ACoAAFU3ldgBLw5s_t_vxl5yyKh4wdL2NT-0Q9U'
+  },
+  {
+    title: 'Introduction to Artificial Intelligence – Simplilearn',
+    url: 'https://www.linkedin.com/in/satyam-tyagi1s/overlay/Certifications/350270148/treasury/?profileId=ACoAAFU3ldgBLw5s_t_vxl5yyKh4wdL2NT-0Q9U'
+  },
+  {
+    title: 'AI Skills Fest 2026 – Microsoft',
+    url: 'https://www.credly.com/badges/9ee072d2-4aa3-4348-904d-6c133ae689e1/public_url'
+  },
+  {
+    title: 'GSSoC’2026 – GirlScript Summer of Code',
+    url: 'https://www.linkedin.com/in/satyam-tyagi1s/overlay/Certifications/964098727/image-list/?profileId=ACoAAFU3ldgBLw5s_t_vxl5yyKh4wdL2NT-0Q9U'
+  },
+  {
+    title: 'AI FOR ALL – Intel & CBSE (AI Aware) · 2025',
+    url: 'https://www.linkedin.com/in/satyam-tyagi1s/overlay/Certifications/2042196261/treasury/?profileId=ACoAAFU3ldgBLw5s_t_vxl5yyKh4wdL2NT-0Q9U'
+  },
+  {
+    title: 'React Hooks Crash Course – GreatStack',
+    url: 'https://drive.google.com/file/d/16urS_iNJ6I6rrfFbxEplunPORwZqEYtH/view?usp=drivesdk'
+  },
+  {
+    title: 'JavaScript Fundamentals – GreatStack',
+    url: 'https://drive.google.com/file/d/1nO5Ew9nfrFk96kkOihWMolKz5v-xKjwA/view?usp=drivesdk'
+  },
+  {
+    title: 'Python Essentials 1 – Cisco · Apr 2026',
+    url: 'https://www.credly.com/badges/6a380afb-cbff-43d8-b017-59e22773bfae/linked_in_profile'
+  },
+  {
+    title: 'The Complete Power BI Practical Course 2026 – Udemy',
+    url: 'https://drive.google.com/file/d/1T_9D3psQsrNvg9HsHUzABv7GYRxWKR9t/view?usp=drivesdk'
+  },
+  {
+    title: 'Advanced Product Management – Udemy',
+    url: 'https://drive.google.com/file/d/1L3CLFjlBtoZijixKMxkI1ElScQvFT40w/view?usp=drivesdk'
+  },
+  {
+    title: 'Start a Business: Design Thinking – Udemy',
+    url: 'https://drive.google.com/file/d/1lMDGr8aApj9tQqpMoHl-N4FH6ZrxplkJ/view?usp=drivesdk'
+  },
+  {
+    title: 'Startup Growth Strategies – Udemy',
+    url: 'https://drive.google.com/file/d/1IMSFPCstsRG08wf5g5c6IWsa7QxNP49V/view?usp=drivesdk'
+  },
+  {
+    title: 'Business Model Canvas Masterclass – Udemy',
+    url: 'https://drive.google.com/file/d/18IqyY086uJnL0p4gR-fsOaCaObnur5ar/view?usp=drivesdk'
+  },
+  {
+    title: 'Entrepreneurship Course – Infosys Springboard',
+    url: 'https://drive.google.com/file/d/1qnkSyJiZaR88WSVSYAVdGjHNEEcdZSFj/view?usp=drivesdk'
+  },
+  {
+    title: 'Network Fundamentals – Infosys Springboard',
+    url: 'https://drive.google.com/file/d/1YD_YSWYU19Z0HS3oA3RAHBESLvU_Ae4S/view?usp=drivesdk'
+  },
+  {
+    title: 'Database Management System Part‑1 – Infosys Springboard',
+    url: 'https://drive.google.com/file/d/12YtCyxJKjySKb-MPuVCs7dsHDq281rp0/view?usp=drivesdk'
+  },
+  {
+    title: 'Power BI Practical Course 2026 – Udemy',
+    url: 'https://drive.google.com/file/d/1T_9D3psQsrNvg9HsHUzABv7GYRxWKR9t/view?usp=drivesdk'
+  },
+  { title: 'Data Structures & Algorithms (C++/Java) – Self-Paced' },
+  { title: 'Go for Backend Engineering – Self-Paced' }
+];
+
 const oracleAchievement = {
   id: 'oracle-agentic-ai',
   title: 'Oracle Certified Foundations Associate — Agentic AI',
@@ -541,21 +626,24 @@ const Achievements = () => {
 
       <motion.h3 className={styles.sectionHeader} variants={itemVariants}>📜 Certifications & Licenses</motion.h3>
       <motion.div className={styles.certsGrid} variants={itemVariants}>
-        <div className={styles.certCard}>AI FOR ALL – Intel & CBSE (AI Aware) · 2025</div>
-        <div className={styles.certCard}>React Hooks Crash Course – GreatStack</div>
-        <div className={styles.certCard}>JavaScript Fundamentals – GreatStack</div>
-        <div className={styles.certCard}>Python Essentials 1 – Cisco · Apr 2026</div>
-        <div className={styles.certCard}>The Complete Power BI Practical Course 2026 – Udemy</div>
-        <div className={styles.certCard}>Advanced Product Management – Udemy</div>
-        <div className={styles.certCard}>Start a Business: Design Thinking – Udemy</div>
-        <div className={styles.certCard}>Startup Growth Strategies – Udemy</div>
-        <div className={styles.certCard}>Business Model Canvas Masterclass – Udemy</div>
-        <div className={styles.certCard}>Entrepreneurship Course – Infosys Springboard</div>
-        <div className={styles.certCard}>Network Fundamentals – Infosys Springboard</div>
-        <div className={styles.certCard}>Database Management System Part‑1 – Infosys Springboard</div>
-        <div className={styles.certCard}>Power BI Practical Course 2026 – Udemy</div>
-        <div className={styles.certCard}>Data Structures & Algorithms (C++/Java) – Self-Paced</div>
-        <div className={styles.certCard}>Go for Backend Engineering – Self-Paced</div>
+        {certificationsList.map((cert, idx) =>
+          cert.url ? (
+            <a
+              key={idx}
+              href={cert.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${styles.certCard} ${styles.certCardLink}`}
+            >
+              <span>{cert.title}</span>
+              <span className={styles.certArrow} aria-hidden="true">↗</span>
+            </a>
+          ) : (
+            <div key={idx} className={styles.certCard}>
+              {cert.title}
+            </div>
+          )
+        )}
       </motion.div>
 
       <motion.h3 className={styles.sectionHeader} variants={itemVariants}>🏅 Badges & Recognition</motion.h3>
