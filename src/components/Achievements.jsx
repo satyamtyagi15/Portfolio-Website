@@ -6,6 +6,27 @@ import styles from './Achievements.module.css';
 
 const hackathonWins = [
   {
+    id: 'health-a-thon-3',
+    title: 'HEALTH-A-THON 3.0 — Gem of Health-A-Thon & Best Innovation Award',
+    badge: '💎 Gem Award · ₹5,000',
+    org: 'Lloyd Institute of Management & Technology × IIC · Greater Noida · Nov 25–26, 2026',
+    description:
+      'Won the prestigious "Gem of Health-A-Thon 3.0" & "Best Innovation Award" (Best innovative idea with real-world compliance) at the Healthcare Tech-A-Thon under the theme "Smart Healthcare Solutions: Diagnose Early, Treat Precisely, Heal Faster".',
+    highlights: [
+      '₹5,000/- Cash Prize & Best Innovation Award',
+      'Gem of Health-A-Thon 3.0 Trophy & Certificate',
+      'Theme: Smart Healthcare Solutions (IIC × Lloyd)'
+    ],
+    tags: ['Gem of Health-A-Thon', '₹5,000 Cash Prize', 'Best Innovation'],
+    images: [
+      '/assets/hackathons/health-a-thon-3/photo-1.jpg',
+      '/assets/hackathons/health-a-thon-3/photo-2.jpg',
+      '/assets/hackathons/health-a-thon-3/photo-3.jpg',
+      '/assets/hackathons/health-a-thon-3/photo-4.jpg'
+    ],
+    links: []
+  },
+  {
     id: 'hackindia-2026',
     title: 'HackIndia AI & DeepTech 2026 — 2nd Runner-Up',
     badge: '🥈 2nd Runner-Up',
@@ -174,24 +195,26 @@ const HackathonWinCard = ({ win }) => {
             ))}
           </div>
 
-          <div
-            className={styles.winLinks}
-            onPointerDown={stopTiltEvent}
-            onTouchStart={stopTiltEvent}
-            onClick={stopTiltEvent}
-          >
-            {win.links.map((link, idx) => (
-              <a
-                key={idx}
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.winLinkBtn}
-              >
-                {link.label}
-              </a>
-            ))}
-          </div>
+          {win.links && win.links.length > 0 && (
+            <div
+              className={styles.winLinks}
+              onPointerDown={stopTiltEvent}
+              onTouchStart={stopTiltEvent}
+              onClick={stopTiltEvent}
+            >
+              {win.links.map((link, idx) => (
+                <a
+                  key={idx}
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.winLinkBtn}
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </Tilt>
