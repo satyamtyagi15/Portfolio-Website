@@ -6,6 +6,34 @@ import styles from './Achievements.module.css';
 
 const hackathonWins = [
   {
+    id: 'hackindia-2026',
+    title: 'HackIndia AI & DeepTech 2026 — 2nd Runner-Up',
+    badge: '🥈 2nd Runner-Up',
+    org: 'HackIndia × C# Corner · ABESEC, Ghaziabad · May 13, 2026',
+    description:
+      'Led Team Error404 (with Shivam Tyagi) to secure 2nd Runner-Up at the HackIndia AI & DeepTech Hackathon at ABES Engineering College, Ghaziabad — competing among top builders across AI, DeepTech, and Web3.',
+    highlights: [
+      'Trophy, Medal & Certificates of Achievement',
+      '10K SHARP Tokens & Internship Opportunity',
+      'Team Error404 · AI, DeepTech & Web3 Track'
+    ],
+    tags: ['2nd Runner-Up', 'Team Error404', '10K SHARP Tokens'],
+    images: [
+      '/assets/hackathons/hackindia-2026/photo-2.jpg',
+      '/assets/hackathons/hackindia-2026/photo-5.jpg',
+      '/assets/hackathons/hackindia-2026/photo-1.jpg',
+      '/assets/hackathons/hackindia-2026/photo-3.jpg',
+      '/assets/hackathons/hackindia-2026/photo-6.jpg',
+      '/assets/hackathons/hackindia-2026/photo-4.jpg'
+    ],
+    links: [
+      {
+        label: '🔗 LinkedIn Post',
+        url: 'https://www.linkedin.com/posts/satyam-tyagi1s_error404-hackindia-abesec-activity-7460707886625742848-lAD1'
+      }
+    ]
+  },
+  {
     id: 'ideaverse-2025',
     title: 'IDEAVERSE’25 — Runner-Up',
     badge: '🏆 Runner-Up',
@@ -263,12 +291,6 @@ const Achievements = () => {
         {hackathonWins.map((win) => (
           <HackathonWinCard key={win.id} win={win} />
         ))}
-        <div className={styles.achCard}>
-          <h3>HackIndia AI & DeepTech — RunnerUp</h3>
-          <p className={styles.org}>HackIndia · 2025</p>
-          <p>Deep tech hackathon focusing on AI & Modern Web. Built and pitched a full‑stack AI product, beating dozens of teams.</p>
-          <span className={styles.tag}>RunnerUp</span>
-        </div>
         <div className={styles.achCard}>
           <h3>Hackathon Ambassador @ HackHazards 2026</h3>
           <p className={styles.org}>NAMESPACE · Present</p>
