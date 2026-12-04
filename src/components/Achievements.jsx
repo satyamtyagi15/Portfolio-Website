@@ -1,10 +1,40 @@
 import React, { useEffect, useRef, useState } from 'react';
+import ReactDOM from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Tilt } from 'react-tilt';
 import * as THREE from 'three';
 import styles from './Achievements.module.css';
 
 const hackathonWins = [
+  {
+    id: 'healthx-2026',
+    title: 'HEALTHX 2026 — 1st Place (Overall Champion)',
+    badge: '🥇 1st Place · ₹15,000',
+    org: 'K.R. Mangalam University (SMAS) · Gurugram · Oct 23–24, 2026',
+    description:
+      'Secured 1st Place (Overall Champion) as Team Sanjeevani AI at HEALTHX 2026, a 36-hour National Healthcare Innovation Hackathon (₹40,000 prize pool) hosted by K.R. Mangalam University, Gurugram.',
+    highlights: [
+      'Overall Champions Trophy & ₹15,000/- Cash Prize',
+      'Certificates of Excellence & Official Merch',
+      'Team Sanjeevani AI · 36-Hour National Hackathon'
+    ],
+    tags: ['1st Place', '₹15,000 Prize', 'Overall Champion'],
+    images: [
+      '/assets/hackathons/healthx-2026/photo-6.jpg',
+      '/assets/hackathons/healthx-2026/photo-1.jpg',
+      '/assets/hackathons/healthx-2026/photo-3.jpg',
+      '/assets/hackathons/healthx-2026/photo-2.jpg',
+      '/assets/hackathons/healthx-2026/photo-7.jpg',
+      '/assets/hackathons/healthx-2026/photo-4.jpg',
+      '/assets/hackathons/healthx-2026/photo-5.jpg'
+    ],
+    links: [
+      {
+        label: '🔗 LinkedIn Post',
+        url: 'https://www.linkedin.com/posts/shivam-tyagi151s_healthx2026-hackathonwinner-firstplace-activity-7520123032124813312-33Em'
+      }
+    ]
+  },
   {
     id: 'health-a-thon-3',
     title: 'HEALTH-A-THON 3.0 — Gem of Health-A-Thon & Best Innovation Award',
@@ -81,39 +111,10 @@ const hackathonWins = [
         url: 'https://www.linkedin.com/posts/satyam-tyagi1s_ideaverse2025-runnerup-innovationmarathon-activity-7332686541619609600-5cWm'
       }
     ]
-  },
-  {
-    id: 'healthx-2026',
-    title: 'HEALTHX 2026 — 1st Place (Overall Champion)',
-    badge: '🥇 1st Place · ₹15,000',
-    org: 'K.R. Mangalam University (SMAS) · Gurugram · Oct 23–24, 2026',
-    description:
-      'Secured 1st Place (Overall Champion) as Team Sanjeevani AI at HEALTHX 2026, a 36-hour National Healthcare Innovation Hackathon (₹40,000 prize pool) hosted by K.R. Mangalam University, Gurugram.',
-    highlights: [
-      'Overall Champions Trophy & ₹15,000/- Cash Prize',
-      'Certificates of Excellence & Official Merch',
-      'Team Sanjeevani AI · 36-Hour National Hackathon'
-    ],
-    tags: ['1st Place', '₹15,000 Prize', 'Overall Champion'],
-    images: [
-      '/assets/hackathons/healthx-2026/photo-6.jpg',
-      '/assets/hackathons/healthx-2026/photo-1.jpg',
-      '/assets/hackathons/healthx-2026/photo-3.jpg',
-      '/assets/hackathons/healthx-2026/photo-2.jpg',
-      '/assets/hackathons/healthx-2026/photo-7.jpg',
-      '/assets/hackathons/healthx-2026/photo-4.jpg',
-      '/assets/hackathons/healthx-2026/photo-5.jpg'
-    ],
-    links: [
-      {
-        label: '🔗 LinkedIn Post',
-        url: 'https://www.linkedin.com/posts/shivam-tyagi151s_healthx2026-hackathonwinner-firstplace-activity-7520123032124813312-33Em'
-      }
-    ]
   }
 ];
 
-const HackathonWinCard = ({ win }) => {
+const HackathonWinCard = ({ win, onOpenLightbox }) => {
   const [imgIndex, setImgIndex] = useState(0);
   const [direction, setDirection] = useState(1);
 
@@ -135,6 +136,11 @@ const HackathonWinCard = ({ win }) => {
     setImgIndex(idx);
   };
 
+  const handleOpenImage = (e) => {
+    e.stopPropagation();
+    onOpenLightbox(win.images, imgIndex, win.title);
+  };
+
   const stopTiltEvent = (e) => e.stopPropagation();
 
   return (
@@ -143,7 +149,21 @@ const HackathonWinCard = ({ win }) => {
       className={styles.winTiltWrap}
     >
       <div className={`${styles.achCard} ${styles.winCard}`}>
-        <div className={styles.winMediaStage}>
+        <div
+          className={styles.winMediaStage}
+          onPointerDown={stopTiltEvent}
+          onTouchStart={stopTiltEvent}
+          onClick={handleOpenImage}
+          role="button"
+          tabIndex={0}
+          aria-label={`Open full size photo of ${win.title}`}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              handleOpenImage(e);
+            }
+          }}
+        >
           <AnimatePresence mode="wait" custom={direction}>
             <motion.img
               key={win.images[imgIndex]}
@@ -159,6 +179,7 @@ const HackathonWinCard = ({ win }) => {
           </AnimatePresence>
 
           <span className={styles.winRankBadge}>{win.badge}</span>
+          <span className={styles.expandHint}>🔍 Full View</span>
 
           {win.images.length > 1 && (
             <>
@@ -250,8 +271,129 @@ const HackathonWinCard = ({ win }) => {
   );
 };
 
+const ImageLightbox = ({ lightbox, onClose, onPrev, onNext, onSelect }) => {
+  useEffect(() => {
+    if (!lightbox) return;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+      else if (e.key === 'ArrowRight') onNext();
+      else if (e.key === 'ArrowLeft') onPrev();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [lightbox, onClose, onPrev, onNext]);
+
+  if (!lightbox) return null;
+
+  return ReactDOM.createPortal(
+    <div
+      className={styles.lightboxOverlay}
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label={lightbox.title}
+    >
+      <div
+        className={styles.lightboxContainer}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className={styles.lightboxHeader}>
+          <span className={styles.lightboxTitle}>{lightbox.title}</span>
+          <div className={styles.lightboxHeaderRight}>
+            <span className={styles.lightboxCounter}>
+              {lightbox.index + 1} / {lightbox.images.length}
+            </span>
+            <button
+              type="button"
+              className={styles.lightboxCloseBtn}
+              onClick={onClose}
+              aria-label="Close full image viewer"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+
+        <div className={styles.lightboxStage}>
+          {lightbox.images.length > 1 && (
+            <button
+              type="button"
+              className={`${styles.lightboxNavBtn} ${styles.lightboxPrevBtn}`}
+              onClick={onPrev}
+              aria-label="Previous photo"
+            >
+              ‹
+            </button>
+          )}
+
+          <img
+            src={lightbox.images[lightbox.index]}
+            alt={`${lightbox.title} — full photo ${lightbox.index + 1}`}
+            className={styles.lightboxFullImage}
+          />
+
+          {lightbox.images.length > 1 && (
+            <button
+              type="button"
+              className={`${styles.lightboxNavBtn} ${styles.lightboxNextBtn}`}
+              onClick={onNext}
+              aria-label="Next photo"
+            >
+              ›
+            </button>
+          )}
+        </div>
+
+        {lightbox.images.length > 1 && (
+          <div className={styles.lightboxThumbs}>
+            {lightbox.images.map((src, idx) => (
+              <button
+                key={src + idx}
+                type="button"
+                className={`${styles.lightboxThumbBtn} ${idx === lightbox.index ? styles.lightboxThumbActive : ''}`}
+                onClick={() => onSelect(idx)}
+                aria-label={`Select photo ${idx + 1}`}
+              >
+                <img src={src} alt={`Thumbnail ${idx + 1}`} className={styles.lightboxThumbImg} />
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>,
+    document.body
+  );
+};
+
 const Achievements = () => {
   const containerRef = useRef(null);
+  const [lightbox, setLightbox] = useState(null);
+
+  const openLightbox = (images, index, title) => {
+    setLightbox({ images, index, title });
+  };
+
+  const closeLightbox = () => setLightbox(null);
+
+  const prevLightbox = () => {
+    setLightbox((prev) =>
+      prev
+        ? { ...prev, index: prev.index === 0 ? prev.images.length - 1 : prev.index - 1 }
+        : null
+    );
+  };
+
+  const nextLightbox = () => {
+    setLightbox((prev) =>
+      prev
+        ? { ...prev, index: prev.index === prev.images.length - 1 ? 0 : prev.index + 1 }
+        : null
+    );
+  };
+
+  const selectLightbox = (idx) => {
+    setLightbox((prev) => (prev ? { ...prev, index: idx } : null));
+  };
 
   useEffect(() => {
     const container = containerRef.current;
@@ -339,10 +481,13 @@ const Achievements = () => {
       </motion.div>
 
       <motion.h3 className={styles.sectionHeader} variants={itemVariants}>🏆 Hackathon Wins & Roles</motion.h3>
-      <motion.div className={styles.grid} variants={itemVariants}>
+      <motion.div className={styles.winsGrid} variants={itemVariants}>
         {hackathonWins.map((win) => (
-          <HackathonWinCard key={win.id} win={win} />
+          <HackathonWinCard key={win.id} win={win} onOpenLightbox={openLightbox} />
         ))}
+      </motion.div>
+
+      <motion.div className={styles.rolesGrid} variants={itemVariants}>
         <div className={styles.achCard}>
           <h3>Hackathon Ambassador @ HackHazards 2026</h3>
           <p className={styles.org}>NAMESPACE · Present</p>
@@ -416,6 +561,13 @@ const Achievements = () => {
           <span>Springboard</span>
         </div>
       </motion.div>
+      <ImageLightbox
+        lightbox={lightbox}
+        onClose={closeLightbox}
+        onPrev={prevLightbox}
+        onNext={nextLightbox}
+        onSelect={selectLightbox}
+      />
     </motion.div>
   );
 };
