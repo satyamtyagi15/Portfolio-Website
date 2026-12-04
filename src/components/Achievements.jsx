@@ -81,6 +81,35 @@ const hackathonWins = [
         url: 'https://www.linkedin.com/posts/satyam-tyagi1s_ideaverse2025-runnerup-innovationmarathon-activity-7332686541619609600-5cWm'
       }
     ]
+  },
+  {
+    id: 'healthx-2026',
+    title: 'HEALTHX 2026 — 1st Place (Overall Champion)',
+    badge: '🥇 1st Place · ₹15,000',
+    org: 'K.R. Mangalam University (SMAS) · Gurugram · Oct 23–24, 2026',
+    description:
+      'Secured 1st Place (Overall Champion) as Team Sanjeevani AI at HEALTHX 2026, a 36-hour National Healthcare Innovation Hackathon (₹40,000 prize pool) hosted by K.R. Mangalam University, Gurugram.',
+    highlights: [
+      'Overall Champions Trophy & ₹15,000/- Cash Prize',
+      'Certificates of Excellence & Official Merch',
+      'Team Sanjeevani AI · 36-Hour National Hackathon'
+    ],
+    tags: ['1st Place', '₹15,000 Prize', 'Overall Champion'],
+    images: [
+      '/assets/hackathons/healthx-2026/photo-6.jpg',
+      '/assets/hackathons/healthx-2026/photo-1.jpg',
+      '/assets/hackathons/healthx-2026/photo-3.jpg',
+      '/assets/hackathons/healthx-2026/photo-2.jpg',
+      '/assets/hackathons/healthx-2026/photo-7.jpg',
+      '/assets/hackathons/healthx-2026/photo-4.jpg',
+      '/assets/hackathons/healthx-2026/photo-5.jpg'
+    ],
+    links: [
+      {
+        label: '🔗 LinkedIn Post',
+        url: 'https://www.linkedin.com/posts/shivam-tyagi151s_healthx2026-hackathonwinner-firstplace-activity-7520123032124813312-33Em'
+      }
+    ]
   }
 ];
 
