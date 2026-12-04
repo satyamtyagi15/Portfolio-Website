@@ -685,6 +685,47 @@ const Achievements = () => {
           </svg>
           <span>Springboard</span>
         </div>
+        <div className={styles.badgeItem}>
+          <svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="38" fill="none" stroke="#ff5e3a" strokeWidth="2"/>
+            <circle cx="50" cy="50" r="30" fill="none" stroke="#00f0ff" strokeWidth="1" strokeDasharray="4 3"/>
+            <text x="50" y="46" textAnchor="middle" fill="#ff9e64" fontSize="9" fontFamily="Orbitron">Oracle</text>
+            <text x="50" y="64" textAnchor="middle" fill="#00f0ff" fontSize="7.5" fontFamily="Orbitron">Agentic AI</text>
+          </svg>
+          <span>Oracle Certified</span>
+        </div>
+        <div className={styles.badgeItem}>
+          <svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="50,12 85,32 85,68 50,88 15,68 15,32" fill="none" stroke="#00f0ff" strokeWidth="2"/>
+            <text x="50" y="46" textAnchor="middle" fill="#4dffb8" fontSize="8.5" fontFamily="Orbitron">AI Skills</text>
+            <text x="50" y="64" textAnchor="middle" fill="#b026ff" fontSize="8" fontFamily="Orbitron">Microsoft</text>
+          </svg>
+          <span>AI Skills Fest '26</span>
+        </div>
+        <div className={styles.badgeItem}>
+          <svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <polygon points="50,12 61,36 88,40 68,58 73,85 50,72 27,85 32,58 12,40 39,36" fill="none" stroke="#ffd700" strokeWidth="2"/>
+            <text x="50" y="50" textAnchor="middle" fill="#ffd700" fontSize="8.5" fontFamily="Orbitron">1st Place</text>
+            <text x="50" y="64" textAnchor="middle" fill="#00f0ff" fontSize="7" fontFamily="Orbitron">HEALTHX</text>
+          </svg>
+          <span>HEALTHX Champion</span>
+        </div>
+        <div className={styles.badgeItem}>
+          <svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <rect x="14" y="18" width="72" height="64" rx="12" fill="none" stroke="#00f0ff" strokeWidth="2"/>
+            <text x="50" y="46" textAnchor="middle" fill="#00f0ff" fontSize="9.5" fontFamily="Orbitron">Paytm</text>
+            <text x="50" y="64" textAnchor="middle" fill="#4dffb8" fontSize="7" fontFamily="Orbitron">Agentathon</text>
+          </svg>
+          <span>Agentathon Lead</span>
+        </div>
+        <div className={styles.badgeItem}>
+          <svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="36" fill="none" stroke="#ffd700" strokeWidth="2" strokeDasharray="6 3"/>
+            <text x="50" y="46" textAnchor="middle" fill="#ffd700" fontSize="9" fontFamily="Orbitron">Snap AR</text>
+            <text x="50" y="64" textAnchor="middle" fill="#4dffb8" fontSize="7.5" fontFamily="Orbitron">Bharat XR</text>
+          </svg>
+          <span>AR Lens Creator</span>
+        </div>
       </motion.div>
       <ImageLightbox
         lightbox={lightbox}
