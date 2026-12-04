@@ -193,7 +193,7 @@ const Home = () => {
             </div>
             <div className={styles.stats}>
               <div className={styles.statItem}><span className={styles.statNumber}>9+</span><span className={styles.statLabel}>Shipped Projects</span></div>
-              <div className={styles.statItem}><span className={styles.statNumber}>2x</span><span className={styles.statLabel}>Hackathons Won</span></div>
+              <div className={styles.statItem}><span className={styles.statNumber}>4x</span><span className={styles.statLabel}>Hackathons Won</span></div>
               <div className={styles.statItem}><span className={styles.statNumber}>10+</span><span className={styles.statLabel}>Stacks Mastered</span></div>
             </div>
             <div className={styles.openToWork}>

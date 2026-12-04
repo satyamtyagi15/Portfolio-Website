@@ -79,7 +79,7 @@ const Achievements = () => {
 
       <motion.div className={styles.statsRow} variants={itemVariants}>
         <div className={styles.statBlock}><span>9+</span><br/>Production Projects</div>
-        <div className={styles.statBlock}><span>2x</span><br/>Hackathons Won</div>
+        <div className={styles.statBlock}><span>4x</span><br/>Hackathons Won</div>
         <div className={styles.statBlock}><span>10+</span><br/>Languages / Stacks</div>
         <div className={styles.statBlock}><span>1</span><br/>YouTube Channel</div>
       </motion.div>
